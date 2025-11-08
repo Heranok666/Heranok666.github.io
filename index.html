@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Solar Interactivo</title>
+  <link rel="stylesheet" href="src/css/estilos.css">
+</head>
+<body>
+  <div class="contenedor-principal">
+    <h1 class="titulo">🌌 Sistema Solar Interactivo 🌌</h1>
+    
+    <!-- Barra lateral de planetas -->
+    <div class="barra-planetas">
+      <h3>Planetas</h3>
+      <div class="lista-planetas">
+        <button class="btn-planeta" data-planeta="sol">
+          <span class="icono">☀️</span>
+          Sol
+        </button>
+        <button class="btn-planeta" data-planeta="mercurio">
+          <span class="icono">🪐</span>
+          Mercurio
+        </button>
+        <button class="btn-planeta" data-planeta="venus">
+          <span class="icono">✨</span>
+          Venus
+        </button>
+        <button class="btn-planeta" data-planeta="tierra">
+          <span class="icono">🌍</span>
+          Tierra
+        </button>
+        <button class="btn-planeta" data-planeta="marte">
+          <span class="icono">🔴</span>
+          Marte
+        </button>
+        <button class="btn-planeta" data-planeta="jupiter">
+          <span class="icono">🌕</span>
+          Júpiter
+        </button>
+        <button class="btn-planeta" data-planeta="saturno">
+          <span class="icono">🪐</span>
+          Saturno
+        </button>
+        <button class="btn-planeta" data-planeta="urano">
+          <span class="icono">🔵</span>
+          Urano
+        </button>
+        <button class="btn-planeta" data-planeta="neptuno">
+          <span class="icono">🌑</span>
+          Neptuno
+        </button>
+      </div>
+    </div>
+
+    <!-- Controles -->
+    <div class="controles">
+      <button id="btnPausar" class="btn-control">⏸️ Pausar</button>
+      <button id="btnReiniciar" class="btn-control">🔄 Reiniciar Vista</button>
+      <button id="btnZoomIn" class="btn-control">🔍 Acercar</button>
+      <button id="btnZoomOut" class="btn-control">🔎 Alejar</button>
+    </div>
+
+    <!-- Indicador de escala -->
+    <div class="escala">
+      <span>Escala: <span id="valorEscala">100%</span></span>
+    </div>
+
+    <div class="universo" id="universo">
+      <div class="sol" data-planeta="sol"></div>
+
+      <!-- Órbitas y planetas -->
+      <div class="orbita mercurio-orbita">
+        <div class="planeta mercurio" data-planeta="mercurio"></div>
+      </div>
+      <div class="orbita venus-orbita">
+        <div class="planeta venus" data-planeta="venus"></div>
+      </div>
+      <div class="orbita tierra-orbita">
+        <div class="planeta tierra" data-planeta="tierra">
+          <div class="orbita-luna">
+            <div class="luna"></div>
+          </div>
+        </div>
+      </div>
+      <div class="orbita marte-orbita">
+        <div class="planeta marte" data-planeta="marte"></div>
+      </div>
+      <div class="orbita jupiter-orbita">
+        <div class="planeta jupiter" data-planeta="jupiter"></div>
+      </div>
+      <div class="orbita saturno-orbita">
+        <div class="planeta saturno" data-planeta="saturno">
+          <div class="anillos saturno-anillos"></div>
+        </div>
+      </div>
+      <div class="orbita urano-orbita">
+        <div class="planeta urano" data-planeta="urano">
+          <div class="anillos urano-anillos"></div>
+        </div>
+      </div>
+      <div class="orbita neptuno-orbita">
+        <div class="planeta neptuno" data-planeta="neptuno"></div>
+      </div>
+      
+      <!-- Efectos de estrellas -->
+      <div class="estrellas"></div>
+      <div class="estrellas estrellas-medio"></div>
+      <div class="estrellas estrellas-fondo"></div>
+    </div>
+
+    <!-- Panel de información -->
+    <div class="info-panel" id="infoPanel">
+      <button id="cerrarInfo" class="btn-cerrar">✕</button>
+      <h2 id="nombrePlaneta"></h2>
+      <div class="info-contenido">
+        <img id="imgPlaneta" src="" alt="planeta">
+        <div class="info-texto">
+          <p id="textoPlaneta"></p>
+          <div class="info-detalles">
+            <div class="dato"><strong>Diámetro:</strong> <span id="diametroPlaneta"></span></div>
+            <div class="dato"><strong>Distancia al Sol:</strong> <span id="distanciaPlaneta"></span></div>
+            <div class="dato"><strong>Período orbital:</strong> <span id="orbitaPlaneta"></span></div>
+            <div class="dato"><strong>Temperatura:</strong> <span id="temperaturaPlaneta"></span></div>
+            <div class="dato curiosidad" id="curiosidadPlaneta"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="cargando" id="cargando">
+      <div class="spinner"></div>
+      <p>Cargando sistema solar...</p>
+    </div>
+  </div>
+
+  <script src="src/js/script.js"></script>
+</body>
+</html>
